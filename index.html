@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening – Starter 2 · Ôn tập Cuối học kì I</title>
+<style>
+:root{--ink:#1F2F3A;--teal:#17606E;--cor:#BF4128;--line:#C9D7DB;--bg:#F4FAF6;--ok:#1F8A4C;--bad:#C62E2E;--sun:#FFC93C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+header.top{background:linear-gradient(135deg,#2E8B57,#17606E);color:#fff;border-radius:24px;padding:20px 22px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+header.top .sch{font-size:14px;font-weight:700;letter-spacing:.6px;opacity:.95}
+header.top h1{margin:4px 0 0;font-size:clamp(26px,5vw,38px);line-height:1.15}
+header.top p{margin:4px 0 0;font-size:17px;opacity:.95}
+.speed{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);padding:6px;border-radius:999px}
+.speed span{font-size:15px;padding:0 6px}
+.speed button{border:0;border-radius:999px;padding:8px 14px;background:transparent;color:#fff;font-weight:700;font-size:15px}
+.speed button[aria-pressed="true"]{background:#fff;color:var(--teal)}
+nav.jump{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+nav.jump a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--teal);font-weight:700;text-decoration:none;font-size:16px}
+.how{background:#FFF8E1;border:2px solid #F4D27A;border-radius:18px;padding:12px 16px;margin-top:14px;font-size:16px}
+section.part{margin-top:24px}
+h2.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;font-size:26px;color:var(--teal)}
+h2.ph .tag{background:var(--cor);color:#fff;border-radius:999px;font-size:16px;padding:3px 12px}
+.hint{margin:0 0 12px;font-size:16px;color:#3D4F5A}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+.b-listen{background:#E3F1F4;color:var(--teal)}
+.b-listen.playing{background:var(--sun);color:var(--ink)}
+.b-all{background:var(--teal);color:#fff}
+.b-all.playing{background:var(--sun);color:var(--ink)}
+.b-check{background:var(--ok);color:#fff}
+.btn.rst{background:#FFF3E0;color:#9C4A00;font-size:15px;padding:8px 14px;border:2px solid #F4B860}
+.btn.big{font-size:19px;padding:12px 22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.q{background:#fff;border:2px solid var(--line);border-radius:24px;padding:14px 16px 16px;margin-bottom:16px}
+.q.ex{background:#F7FBF8;border-style:dashed}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{min-width:44px;height:44px;border-radius:22px;background:var(--cor);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.q.ex .qnum{background:#6B8A93;font-size:15px}
+.qq{font-size:17px;color:#3D4F5A}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pbtn{position:relative;background:#F2F9FB;border:3px solid var(--line);border-radius:20px;padding:30px 6px 8px;display:flex;align-items:center;justify-content:center;min-height:150px}
+.pbtn:not([disabled]):hover{border-color:#8FB3BB}
+.pbtn .L{position:absolute;left:8px;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--teal);color:var(--teal);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.pbtn .mk{position:absolute;right:10px;top:4px;font-size:28px;font-weight:900}
+.pbtn.right{border-color:var(--ok);background:#E7F6EC}.pbtn.right .mk{color:var(--ok)}
+.pbtn.wrong{border-color:var(--bad);background:#FCEAEA}.pbtn.wrong .mk{color:var(--bad)}
+.pbtn[disabled]{cursor:default}
+.pbtn svg{width:100%;max-width:220px;height:auto;display:block}
+.one img{width:96px;height:96px;object-fit:contain}
+.duo{display:flex;align-items:center;gap:2px}.duo img{width:66px;height:66px;object-fit:contain}.duo b{font-size:22px;color:#6B8A93}
+.many{display:grid;gap:3px;justify-content:center}.many img{width:24px;height:24px}
+.fb{min-height:26px;margin:10px 2px 0;font-weight:700;font-size:18px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.script{margin-top:8px;background:#F4F8F9;border-radius:14px;padding:8px 14px;font-size:16px}
+.script summary{cursor:pointer;color:var(--teal);font-weight:700}
+.script p{margin:4px 0}
+.colorwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media (max-width:760px){.colorwrap{grid-template-columns:1fr}.pics{gap:8px}.pbtn{min-height:120px;padding-top:28px}.one img{width:70px;height:70px}.duo img{width:46px;height:46px}.many img{width:17px;height:17px}.crayon{width:40px;height:40px}}
+.board{background:#fff;border:2px solid var(--line);border-radius:22px;padding:10px;position:sticky;top:8px}
+.board svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.board .f{cursor:pointer}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.crayon{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line);position:relative}
+.crayon[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink);transform:scale(1.08)}
+.crayon.erase{background:#fff;font-size:22px}
+.nowc{text-align:center;font-size:16px;margin-top:8px;color:#3D4F5A}
+.ilist{display:flex;flex-direction:column;gap:10px}
+.inst{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inst.ex{border-style:dashed;background:#F7FBF8}
+.inst .qnum{min-width:38px;height:38px;font-size:17px}
+.inst .res{margin-left:auto;font-size:24px;font-weight:900}
+.inst.right{border-color:var(--ok);background:#E7F6EC}.inst.right .res{color:var(--ok)}
+.inst.wrong{border-color:var(--bad);background:#FCEAEA}.inst.wrong .res{color:var(--bad)}
+.inst .tx{flex-basis:100%;font-size:15px;color:#3D4F5A}
+.inst .tx[hidden]{display:none}
+#summary{display:grid;gap:8px}
+.srow{display:flex;justify-content:space-between;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:18px}
+.srow.tot{background:#FFF8E1;border-color:#F4D27A;font-size:20px}
+footer{text-align:center;color:#5B6E78;font-size:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="sch">YERSIN SCHOOL ĐÀ LẠT · ENGLISH DEPARTMENT</div><h1>🎧 Listening – Starter 2</h1><p>Ôn tập Cuối học kì I · Năm học 2026 – 2027</p></div>
+  <div class="speed" role="group" aria-label="Tốc độ đọc"><span>Tốc độ:</span><button type="button" data-rate="0.65">Chậm</button><button type="button" data-rate="0.8">Vừa</button><button type="button" data-rate="0.95">Nhanh</button></div>
+</header>
+<nav class="jump"><a href="#p1">Part 1</a><a href="#p2">Part 2</a><a href="#p3">Part 3</a><a href="#result">⭐ Kết quả</a></nav>
+<div class="how">🎧 <b>Cách làm:</b> bấm <b>🔊 Nghe</b> ở mỗi câu. Mỗi lần bấm, bài nghe đọc <b>2 lần</b>. Nghe xong em mới chọn hoặc tô màu nhé. Thầy cô có thể bấm <b>▶ Nghe cả phần</b> để phát liền cả phần cho cả lớp.</div>
+
+<section class="part" id="p1"><h2 class="ph"><span class="tag">Part 1</span> Listen and choose A, B or C<button type="button" class="btn rst" data-reset="p1">↻ Xóa, làm lại</button></h2>
+<p class="hint">Nghe và chọn tranh đúng: A, B hoặc C. Có một ví dụ ở đầu.</p>
+<div class="tools"><button type="button" class="btn b-all" data-all="p1">▶ Nghe cả phần</button></div>
+<div id="p1q"></div></section>
+
+<section class="part" id="p2"><h2 class="ph"><span class="tag">Part 2</span> Where is it? Listen and choose<button type="button" class="btn rst" data-reset="p2">↻ Xóa, làm lại</button></h2>
+<p class="hint">Nghe xem đồ vật ở đâu: <b>in, on, behind, between, next to, in front of</b>. Chọn tranh đúng: A, B hoặc C.</p>
+<div class="tools"><button type="button" class="btn b-all" data-all="p2">▶ Nghe cả phần</button></div>
+<div id="p2q"></div></section>
+
+<section class="part" id="p3"><h2 class="ph"><span class="tag">Part 3</span> Listen and colour<button type="button" class="btn rst" data-reset="p3">↻ Xóa, làm lại</button></h2>
+<p class="hint">Nghe lời dặn và tô màu tranh. Chọn một bút màu, rồi chạm vào đồ vật trong tranh để tô. Tô xong, bấm <b>✓ Kiểm tra</b>.</p>
+<div class="tools"><button type="button" class="btn b-all" data-all="p3">▶ Nghe cả phần</button><button type="button" class="btn b-check" id="check3">✓ Kiểm tra</button></div>
+<div class="colorwrap">
+  <div class="board"><div id="room"></div><div class="pal" id="pal"></div><div class="nowc" id="nowc"></div></div>
+  <div class="ilist" id="ilist"></div>
+</div>
+<p class="fb" id="fb3"></p></section>
+
+<section class="part" id="result"><h2 class="ph"><span class="tag">⭐</span> Kết quả của em</h2><div id="summary"></div>
+<p class="hint" style="margin-top:10px">Muốn làm lại một phần, em bấm nút <b>↻ Xóa, làm lại</b> ở đầu phần đó.</p>
+<button type="button" class="btn rst big" data-reset="all">↻ Xóa hết, làm lại tất cả</button></section>
+<footer>Listening – Starter 2 · Ôn tập Cuối học kì I · Yersin School Đà Lạt</footer>
+</div>
+<script>
+/* ---------- pictures ---------- */
+const NOTO = {pen:"pen",clock:"mantelpiece-clock",watermelon:"watermelon",pear:"pear",banana:"banana",grapes:"grapes",chicken:"poultry-leg",rice:"cooked-rice",meat:"cut-of-meat",milk:"glass-of-milk",teacher:"woman-teacher",baby:"baby",boy:"boy",mirror:"mirror"};
+const IMG = {}; for (const k in NOTO) IMG[k] = "https://api.iconify.design/noto/" + NOTO[k] + ".svg";
+const dataSvg = s => "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' + s + '</svg>');
+IMG.oj = dataSvg('<path d="M30 22h68l-9 94H39z" fill="#E3F2FD" stroke="#90A4AE" stroke-width="4"/><path d="M36 44h56l-7 68H43z" fill="#FB8C00"/><path d="M40 52h48" stroke="#FFB74D" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="24" r="18" fill="#FFA726" stroke="#EF6C00" stroke-width="3"/><path d="M92 8v32M76 24h32M81 13l22 22M103 13 81 35" stroke="#FFE0B2" stroke-width="2"/><path d="M70 6l-6 40" stroke="#E53935" stroke-width="5" stroke-linecap="round"/>');
+const tablet = c => dataSvg('<rect x="22" y="12" width="84" height="104" rx="12" fill="'+c+'"/><rect x="31" y="22" width="66" height="80" rx="4" fill="#E3F2FD"/><path d="M38 34h40M38 46h50M38 58h30" stroke="#90CAF9" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="109" r="4" fill="#fff"/>');
+const COL = {red:"#E53935",yellow:"#FDD835",green:"#43A047",purple:"#8E24AA",blue:"#1E88E5",orange:"#FB8C00",pink:"#F06292",brown:"#8D6E63"};
+const NAMES = {pen:"a pen",tablet:"a tablet",clock:"a clock",pear:"a pear",watermelon:"a watermelon",banana:"a banana",baby:"a baby",teacher:"a teacher",boy:"a boy"};
+
+/* option pictures for Part 1 */
+function optPic(o){
+  if (o.startsWith("tablet:")){ const c = o.split(":")[1]; return {h:'<span class="one"><img alt="" src="'+tablet(COL[c])+'"></span>', a:"a "+c+" tablet"}; }
+  if (o.startsWith("pens")){
+    const n = +o.slice(4), cols = n === 15 ? 5 : 4;
+    return {h:'<span class="many" style="grid-template-columns:repeat('+cols+',auto)">'+Array(n).fill('<img alt="" src="'+IMG.pen+'">').join("")+'</span>', a:n+" pens"};
+  }
+  if (o.includes("+")){ const [x, y] = o.split("+"); return {h:'<span class="duo"><img alt="" src="'+IMG[x]+'"><b>+</b><img alt="" src="'+IMG[y]+'"></span>', a:x+" and "+(y === "oj" ? "orange juice" : y)}; }
+  if (o === "tablet") return {h:'<span class="one"><img alt="" src="'+tablet("#546E7A")+'"></span>', a:"a tablet"};
+  return {h:'<span class="one"><img alt="" src="'+IMG[o]+'"></span>', a:NAMES[o] || o};
+}
+
+/* scenes for Part 2 (one SVG per option) */
+const im = (k, x, y, w) => '<image href="'+IMG[k]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>';
+const FLOOR = '<rect x="0" y="0" width="220" height="160" rx="12" fill="#FFFDF5"/><rect x="0" y="118" width="220" height="42" fill="#EADFCB"/>';
+function sofaSvg(dx){
+  const x = v => v + dx;
+  return '<g><rect x="'+x(28)+'" y="62" width="104" height="44" rx="12" fill="#4F8FD6" stroke="#2F5F9A" stroke-width="2"/>' +
+    '<rect x="'+x(22)+'" y="92" width="116" height="26" rx="8" fill="#5D9BE0" stroke="#2F5F9A" stroke-width="2"/>' +
+    '<rect x="'+x(12)+'" y="78" width="20" height="46" rx="9" fill="#3F7CC2" stroke="#2F5F9A" stroke-width="2"/>' +
+    '<rect x="'+x(128)+'" y="78" width="20" height="46" rx="9" fill="#3F7CC2" stroke="#2F5F9A" stroke-width="2"/>' +
+    '<rect x="'+x(20)+'" y="124" width="6" height="8" fill="#5D4037"/><rect x="'+x(134)+'" y="124" width="6" height="8" fill="#5D4037"/></g>';
+}
+function sofaScene(k, pos){
+  let back = "", front = "", dx = 30;
+  if (pos === "on") front = im(k, 86, 48, 48);
+  if (pos === "behind") back = im(k, 82, 18, 56);
+  if (pos === "front") front = im(k, 80, 92, 60);
+  if (pos === "next"){ dx = 4; front = im(k, 166, 78, 50); }
+  return FLOOR + back + sofaSvg(dx) + front;
+}
+const boxBack = x => '<polygon points="'+x+',86 '+(x+70)+',86 '+(x+62)+',74 '+(x+8)+',74" fill="#8B5A2B" stroke="#5D3A17" stroke-width="2"/>';
+const boxFront = x => '<rect x="'+x+'" y="86" width="70" height="44" rx="3" fill="#D39B5B" stroke="#8B5A2B" stroke-width="2.5"/><path d="M'+x+' 86l-12-12M'+(x+70)+' 86l12-12" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/>';
+const boxClosed = x => '<rect x="'+x+'" y="86" width="70" height="44" rx="3" fill="#D39B5B" stroke="#8B5A2B" stroke-width="2.5"/><rect x="'+(x-4)+'" y="80" width="78" height="10" rx="3" fill="#C0864A" stroke="#8B5A2B" stroke-width="2.5"/><path d="M'+(x+35)+' 80v50" stroke="#B07A3E" stroke-width="3"/>';
+function boxScene(k, pos){
+  if (pos === "in") return FLOOR + boxBack(75) + im(k, 84, 32, 52) + boxFront(75);
+  if (pos === "on") return FLOOR + boxClosed(75) + im(k, 86, 34, 48);
+  return FLOOR + boxBack(40) + boxFront(40) + im(k, 140, 80, 50);
+}
+function rowScene(ks){ return FLOOR + ks.map((k, i) => im(k, 14 + i * 66, 66, 60)).join(""); }
+function mirrorScene(pos){
+  if (pos === "front") return FLOOR + im("mirror", 60, 6, 100) + im("teacher", 72, 70, 76);
+  if (pos === "behind") return FLOOR + im("teacher", 96, 2, 72) + im("mirror", 50, 20, 100);
+  return FLOOR + im("mirror", 20, 14, 100) + im("teacher", 124, 50, 80);
+}
+const sceneSvg = (inner, label) => '<svg viewBox="0 0 220 160" role="img" aria-label="'+label+'">'+inner+'</svg>';
+
+/* ---------- speech: American English only ---------- */
+let VF = null, VM = null;
+const BADV = /Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+const MALE = /\b(Guy|Davis|Tony|Christopher|Eric|Roger|Andrew|Brian|Aaron|Alex|Tom|David|Mark|Steffan|Jason|Ryan|Evan|Nathan|Male)\b/i;
+function pickVoices(){
+  const all = speechSynthesis.getVoices();
+  let us = all.filter(v => /^en[-_]US$/i.test(v.lang) && !BADV.test(v.name));
+  if (!us.length) us = all.filter(v => /^en/i.test(v.lang) && !BADV.test(v.name));
+  const q = v => /(Natural|Online)/i.test(v.name) ? 0 : /Google/i.test(v.name) ? 1 : /(Premium|Enhanced)/i.test(v.name) ? 2 : /Samantha|Ava|Allison|Zira/i.test(v.name) ? 3 : 4;
+  const f = us.filter(v => !MALE.test(v.name)).sort((a, b) => q(a) - q(b));
+  const m = us.filter(v => MALE.test(v.name)).sort((a, b) => q(a) - q(b));
+  VF = f[0] || us[0] || null; VM = m[0] || null;
+}
+const hasTTS = "speechSynthesis" in window;
+if (hasTTS){ try { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; } catch(e){} }
+let RATE = 0.8;
+try { const r = parseFloat(localStorage.getItem("ls2_rate")); if (r >= 0.5 && r <= 1.2) RATE = r; } catch(e){}
+function paintSpeed(){ document.querySelectorAll(".speed button").forEach(b => b.setAttribute("aria-pressed", String(parseFloat(b.dataset.rate) === RATE))); }
+document.querySelectorAll(".speed button").forEach(b => b.addEventListener("click", () => { RATE = parseFloat(b.dataset.rate); try { localStorage.setItem("ls2_rate", RATE); } catch(e){} paintSpeed(); }));
+paintSpeed();
+function voiceFor(s){
+  if (s === "b") return VM ? [VM, 1.2] : [VF, 0.85];
+  if (s === "g") return [VF, 1.25];
+  return [VF, 1.0];
+}
+let token = 0, playingBtn = null;
+function stopSpeech(){ token++; if (hasTTS) speechSynthesis.cancel(); if (playingBtn){ playingBtn.classList.remove("playing"); playingBtn = null; } }
+function play(seq, btn){
+  if (!hasTTS){ alert("Trình duyệt này không đọc được tiếng Anh. Em hãy dùng Chrome hoặc Safari nhé."); return; }
+  const was = playingBtn === btn;
+  stopSpeech();
+  if (was) return;              /* bấm lần nữa để dừng */
+  const my = token; let i = 0;
+  playingBtn = btn; if (btn) btn.classList.add("playing");
+  const next = () => {
+    if (my !== token) return;
+    if (i >= seq.length){ if (btn) btn.classList.remove("playing"); playingBtn = null; return; }
+    const it = seq[i++];
+    if (it.wait){ setTimeout(next, it.wait); return; }
+    const u = new SpeechSynthesisUtterance(it.t);
+    const [v, p] = voiceFor(it.s);
+    if (v) u.voice = v; u.lang = v ? v.lang : "en-US"; u.rate = RATE; u.pitch = p;
+    u.onend = () => setTimeout(next, it.s === "n" ? 500 : 650);
+    u.onerror = () => { if (my === token && btn) btn.classList.remove("playing"); };
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+/* one question = number, then the dialogue twice */
+function qSeq(label, d){
+  const lines = d.map(([s, t]) => ({s, t}));
+  return [{s:"n", t:label}, ...lines, {wait:1400}, ...lines, {wait:1600}];
+}
+const WHO = {g:"👧 Girl", b:"👦 Boy", w:"👩‍🏫 Teacher"};
+const scriptHtml = d => '<details class="script"><summary>📝 Lời bài nghe</summary>'+d.map(([s, t]) => '<p><b>'+WHO[s]+':</b> '+t+'</p>').join("")+'</details>';
+
+/* ---------- data ---------- */
+const P1 = [
+  {ex:true, d:[["g","What's this?"],["b","It's a pen."]], o:["pen","tablet","clock"], a:0},
+  {d:[["b","What do you like?"],["g","I like watermelon."]], o:["pear","watermelon","banana"], a:1},
+  {d:[["g","What's for lunch?"],["b","Chicken and rice. Yummy!"]], o:["meat+rice","chicken+oj","chicken+rice"], a:2},
+  {d:[["b","Who's that?"],["g","That's my teacher."]], o:["baby","teacher","boy"], a:1},
+  {d:[["g","How many pens can you see?"],["b","I can see fifteen pens."]], o:["pens12","pens5","pens15"], a:2},
+  {d:[["b","What colour is your tablet?"],["g","It's purple."]], o:["tablet:purple","tablet:green","tablet:red"], a:0}
+];
+const P2 = [
+  {d:[["g","Where's the pear?"],["b","It's in the box."]], o:[["box","pear","on"],["box","pear","in"],["box","pear","next"]], a:1},
+  {d:[["b","Where's the clock?"],["g","It's on the sofa."]], o:[["sofa","clock","next"],["sofa","clock","front"],["sofa","clock","on"]], a:2},
+  {d:[["g","Where's the baby?"],["b","The baby is behind the sofa."]], o:[["sofa","baby","behind"],["sofa","baby","on"],["sofa","baby","front"]], a:0},
+  {d:[["b","Where's the banana?"],["g","It's between the pear and the grapes."]], o:[["row","banana","pear","grapes"],["row","pear","grapes","banana"],["row","pear","banana","grapes"]], a:2},
+  {d:[["g","Where's the watermelon?"],["b","It's next to the sofa."]], o:[["sofa","watermelon","behind"],["sofa","watermelon","next"],["sofa","watermelon","on"]], a:1},
+  {d:[["b","Where's the teacher?"],["g","She's in front of the mirror."]], o:[["mirror","front"],["mirror","next"],["mirror","behind"]], a:0}
+];
+function p2Pic(o){
+  if (o[0] === "box") return sceneSvg(boxScene(o[1], o[2]), o[1]+" "+o[2]+" the box");
+  if (o[0] === "sofa") return sceneSvg(sofaScene(o[1], o[2]), o[1]+" "+o[2]+" the sofa");
+  if (o[0] === "row") return sceneSvg(rowScene(o.slice(1)), o.slice(1).join(", "));
+  return sceneSvg(mirrorScene(o[1]), "teacher "+o[1]+" the mirror");
+}
+const P3 = [
+  {ex:true, id:"sofa", c:"red", d:[["w","Look at the picture. Can you see the sofa?"],["g","Yes, I can."],["w","Colour the sofa red."]]},
+  {id:"pear1", c:"green", d:[["g","Can I colour the pear?"],["w","Yes. Colour the pear in the box green."]]},
+  {id:"grapes", c:"purple", d:[["w","Now look at the table. Can you see the grapes?"],["g","Yes."],["w","Colour the grapes purple."]]},
+  {id:"banana1", c:"yellow", d:[["g","There's a banana on the sofa."],["w","Yes. Colour the banana on the sofa yellow."]]},
+  {id:"clock", c:"red", d:[["w","Can you see the clock? It's next to the mirror."],["g","Yes, I can see it."],["w","Colour the clock red."]]},
+  {id:"melon", c:"green", d:[["g","What about the watermelon?"],["w","The watermelon in front of the sofa? Colour it green."]]}
+];
+
+/* ---------- scores ---------- */
+const $ = s => document.querySelector(s);
+const SCORE = {}, RESET = {}, ALL = {};
+const L = "ABC";
+function paintSummary(){
+  const rows = [["Part 1 · Listen and choose","p1",5],["Part 2 · Where is it?","p2",6],["Part 3 · Listen and colour","p3",5]];
+  let g = 0, done = 0;
+  let h = rows.map(([n, id, t]) => { const s = SCORE[id]; if (s){ g += s[0]; if (s[1] === t) done++; }
+    return '<div class="srow"><b>'+n+'</b><span>'+(s ? '⭐ '+s[0]+' / '+t+(s[1] < t ? ' <small>(chưa xong)</small>' : '') : '<small>Chưa làm</small>')+'</span></div>'; }).join("");
+  const msg = done < 3 ? "" : g === 16 ? " · ⭐⭐⭐ Excellent!" : g >= 12 ? " · ⭐⭐ Great job!" : g >= 8 ? " · ⭐ Good try!" : " · Cố lên nhé!";
+  h += '<div class="srow tot"><b>Tổng điểm</b><span><b>'+g+' / 16</b>'+msg+'</span></div>';
+  $("#summary").innerHTML = h;
+}
+
+/* ---------- Part 1 & 2 builder ---------- */
+function buildChoice(host, id, data, picFn, firstNo){
+  const answered = {};
+  const total = data.filter(q => !q.ex).length;
+  const seqAll = [];
+  host.innerHTML = "";
+  let no = firstNo;
+  data.forEach((q, qi) => {
+    const label = q.ex ? "Example." : "Number " + ["one","two","three","four","five","six"][no-1] + ".";
+    const num = q.ex ? "Ví dụ" : no++;
+    const seq = qSeq(label, q.d);
+    seqAll.push(...seq);
+    const el = document.createElement("div");
+    el.className = "q" + (q.ex ? " ex" : "");
+    el.innerHTML = '<div class="qhead"><span class="qnum">'+num+'</span><button type="button" class="btn b-listen">🔊 Nghe</button>'+(q.ex ? '<span class="qq">Câu ví dụ: đáp án đã được chọn sẵn.</span>' : '')+'</div>' +
+      '<div class="pics">'+q.o.map((o, j) => { const p = picFn(o); return '<button type="button" class="pbtn" data-j="'+j+'" aria-label="'+L[j]+'"><span class="L">'+L[j]+'</span><span class="mk"></span>'+p+'</button>'; }).join("")+'</div>' +
+      '<p class="fb"></p><div class="scr"></div>';
+    el.querySelector(".b-listen").onclick = e => play(seq, e.currentTarget);
+    const btns = el.querySelectorAll(".pbtn");
+    const lock = j => {
+      btns.forEach((b, k) => { b.disabled = true; if (k === q.a){ b.classList.add("right"); b.querySelector(".mk").textContent = "✓"; } else if (k === j){ b.classList.add("wrong"); b.querySelector(".mk").textContent = "✗"; } });
+      const fb = el.querySelector(".fb");
+      if (!q.ex){ fb.className = "fb " + (j === q.a ? "ok" : "bad"); fb.textContent = j === q.a ? "✓ Đúng rồi! Good job!" : "✗ Chưa đúng. Đáp án đúng là " + L[q.a] + "."; }
+      el.querySelector(".scr").innerHTML = scriptHtml(q.d);
+    };
+    if (q.ex) lock(q.a);
+    else btns.forEach((b, j) => b.onclick = () => {
+      if (qi in answered) return;
+      answered[qi] = j === q.a; lock(j);
+      SCORE[id] = [Object.values(answered).filter(Boolean).length, Object.keys(answered).length]; paintSummary();
+    });
+    host.appendChild(el);
+  });
+  ALL[id] = seqAll;
+}
+const p1Pic = o => optPic(o).h;
+const p2PicH = o => p2Pic(o);
+function initP1(){ buildChoice($("#p1q"), "p1", P1, p1Pic, 1); }
+function initP2(){ buildChoice($("#p2q"), "p2", P2, p2PicH, 1); }
+
+/* ---------- Part 3: colouring ---------- */
+const S = 'stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"';
+const F = id => 'class="f" data-id="'+id+'" fill="#fff" '+S;
+const pearP = (x, y, id) => '<path '+F(id)+' d="M'+x+' '+y+'c-9 0-12 10-12 17 0 6-11 12-11 25 0 14 11 21 23 21s23-7 23-21c0-13-11-19-11-25 0-7-3-17-12-17z"/><path d="M'+x+' '+(y)+'c0-6 2-10 5-13" stroke="#2B2B2B" stroke-width="3" fill="none" stroke-linecap="round"/>';
+const banP = (x, y, id) => '<path '+F(id)+' d="M'+x+' '+y+'c10 22 40 30 62 16 4-2 6 2 3 5-24 22-62 14-72-17-1-4 5-8 7-4z"/>';
+const ROOM = '<svg viewBox="0 0 640 420" role="img" aria-label="A living room to colour">' +
+  '<rect x="0" y="0" width="640" height="420" fill="#FFFDF7"/><rect x="0" y="292" width="640" height="128" fill="#F3EBDD"/><path d="M0 292h640" stroke="#2B2B2B" stroke-width="3"/>' +
+  /* clock */ '<circle '+F("clock")+' cx="250" cy="82" r="42"/><circle cx="250" cy="82" r="30" fill="#FFFDF7" stroke="#2B2B2B" stroke-width="2" pointer-events="none"/><path d="M250 82V62M250 82l14 8" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round" pointer-events="none"/><circle cx="250" cy="82" r="3" fill="#2B2B2B" pointer-events="none"/>' +
+  [0,1,2,3].map(i => { const a = i * Math.PI / 2, x = 250 + Math.sin(a) * 25, y = 82 - Math.cos(a) * 25; return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.5" fill="#2B2B2B" pointer-events="none"/>'; }).join("") +
+  /* mirror */ '<ellipse '+F("mirror")+' cx="392" cy="96" rx="44" ry="60"/><ellipse cx="392" cy="96" rx="30" ry="45" fill="#E8F4FA" stroke="#2B2B2B" stroke-width="2" pointer-events="none"/><path d="M376 72l12-14M374 92l24-28" stroke="#fff" stroke-width="5" stroke-linecap="round" pointer-events="none"/>' +
+  /* sofa */ '<rect '+F("sofa")+' x="196" y="168" width="248" height="86" rx="22"/><rect '+F("sofa")+' x="186" y="236" width="268" height="48" rx="14"/><rect '+F("sofa")+' x="164" y="204" width="44" height="98" rx="18"/><rect '+F("sofa")+' x="432" y="204" width="44" height="98" rx="18"/>' +
+  '<path d="M320 176v58" stroke="#2B2B2B" stroke-width="2" stroke-dasharray="6 6" pointer-events="none"/><rect x="178" y="302" width="10" height="14" fill="#2B2B2B"/><rect x="452" y="302" width="10" height="14" fill="#2B2B2B"/>' +
+  /* banana on the sofa */ banP(262, 212, "banana1") +
+  /* box with a pear inside */ '<polygon points="46,300 146,300 136,284 56,284" fill="#C9C1B4" stroke="#2B2B2B" stroke-width="3"/>' + pearP(96, 238, "pear1") +
+  '<rect '+F("box")+' x="46" y="300" width="100" height="74" rx="3"/><path d="M46 300l-16-18M146 300l16-18" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>' +
+  /* table */ '<rect '+F("table")+' x="472" y="262" width="156" height="14" rx="4"/><rect '+F("table")+' x="482" y="276" width="10" height="88"/><rect '+F("table")+' x="608" y="276" width="10" height="88"/>' +
+  pearP(500, 200, "pear2") +
+  [[530,250],[548,250],[566,250],[539,232],[557,232],[548,214]].map(([x, y]) => '<circle '+F("grapes")+' cx="'+x+'" cy="'+y+'" r="11"/>').join("") + '<path d="M548 203c0-8 4-12 9-14" stroke="#2B2B2B" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+  '<g transform="translate(582 240) scale(.6)">'+banP(0, 0, "banana2")+'</g>' +
+  /* watermelon in front of the sofa */ '<ellipse '+F("melon")+' cx="320" cy="356" rx="66" ry="36"/><path d="M270 344c16-10 34-14 50-14M262 360c22-14 44-18 70-16M286 380c22-10 44-12 64-8" stroke="#2B2B2B" stroke-width="2" fill="none" pointer-events="none"/>' +
+  '</svg>';
+let brush = "red";
+function initP3(){
+  $("#room").innerHTML = ROOM;
+  const fills = {};
+  const paint = (id, c) => { fills[id] = c; document.querySelectorAll('#room .f[data-id="'+id+'"]').forEach(e => e.setAttribute("fill", c ? COL[c] : "#fff")); };
+  paint("sofa", "red");
+  document.querySelectorAll("#room .f").forEach(e => e.addEventListener("click", () => {
+    const id = e.dataset.id;
+    if (id === "sofa"){ flash("Cái ghế sô-pha là câu ví dụ, đã tô sẵn rồi nhé."); return; }
+    paint(id, brush === "erase" ? null : brush);
+    clearMarks();
+  }));
+  $("#pal").innerHTML = Object.keys(COL).map(c => '<button type="button" class="crayon" data-c="'+c+'" style="background:'+COL[c]+'" aria-label="'+c+'"></button>').join("") + '<button type="button" class="crayon erase" data-c="erase" aria-label="Tẩy">🧽</button>';
+  const setBrush = c => { brush = c; document.querySelectorAll(".crayon").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c))); $("#nowc").innerHTML = c === "erase" ? "Đang dùng: <b>cục tẩy</b>" : 'Đang dùng màu: <b style="color:'+COL[c]+'">'+c+'</b>'; };
+  document.querySelectorAll(".crayon").forEach(b => b.onclick = () => { setBrush(b.dataset.c); if (b.dataset.c !== "erase" && hasTTS){ stopSpeech(); const u = new SpeechSynthesisUtterance(b.dataset.c); if (VF){ u.voice = VF; u.lang = VF.lang; } else u.lang = "en-US"; u.rate = RATE; speechSynthesis.speak(u); } });
+  setBrush("red");
+  const seqAll = [];
+  let no = 1;
+  $("#ilist").innerHTML = "";
+  P3.forEach(q => {
+    const label = q.ex ? "Example." : "Number " + ["one","two","three","four","five"][no-1] + ".";
+    const seq = qSeq(label, q.d); seqAll.push(...seq);
+    const el = document.createElement("div");
+    el.className = "inst" + (q.ex ? " ex" : "");
+    el.dataset.id = q.id;
+    el.innerHTML = '<span class="qnum">'+(q.ex ? "Ví dụ" : no++)+'</span><button type="button" class="btn b-listen">🔊 Nghe</button><span class="res">'+(q.ex ? "✓" : "")+'</span>' +
+      '<div class="tx"'+(q.ex ? "" : " hidden")+'>'+q.d.map(([s, t]) => '<b>'+WHO[s]+':</b> '+t).join("<br>")+'</div>';
+    el.querySelector(".b-listen").onclick = e => play(seq, e.currentTarget);
+    $("#ilist").appendChild(el);
+  });
+  ALL.p3 = seqAll;
+  const clearMarks = () => { document.querySelectorAll(".inst:not(.ex)").forEach(e => { e.classList.remove("right","wrong"); e.querySelector(".res").textContent = ""; }); $("#fb3").textContent = ""; };
+  window.clearMarks = clearMarks;
+  $("#check3").onclick = () => {
+    let got = 0;
+    P3.filter(q => !q.ex).forEach(q => {
+      const el = document.querySelector('.inst[data-id="'+q.id+'"]'), ok = fills[q.id] === q.c;
+      if (ok) got++;
+      el.classList.toggle("right", ok); el.classList.toggle("wrong", !ok);
+      el.querySelector(".res").textContent = ok ? "✓" : "✗";
+      el.querySelector(".tx").hidden = false;
+    });
+    const fb = $("#fb3"); fb.className = "fb " + (got === 5 ? "ok" : "bad");
+    fb.textContent = got === 5 ? "✓ Tuyệt vời! Em tô đúng cả 5 câu. Excellent!" : "Em tô đúng " + got + " / 5 câu. Đọc lời bài nghe ở các câu có dấu ✗, tô lại rồi bấm Kiểm tra lần nữa nhé.";
+    SCORE.p3 = [got, 5]; paintSummary();
+  };
+}
+function flash(t){ const fb = $("#fb3"); fb.className = "fb"; fb.textContent = t; }
+
+/* ---------- buttons ---------- */
+document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => play(ALL[b.dataset.all], b));
+RESET.p1 = () => { delete SCORE.p1; initP1(); };
+RESET.p2 = () => { delete SCORE.p2; initP2(); };
+RESET.p3 = () => { delete SCORE.p3; $("#fb3").textContent = ""; initP3(); };
+document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
+  const k = b.dataset.reset;
+  if (!confirm(k === "all" ? "Xóa hết bài đã làm ở cả 3 phần và làm lại từ đầu?" : "Xóa bài đã làm ở phần này và làm lại?")) return;
+  stopSpeech();
+  (k === "all" ? ["p1","p2","p3"] : [k]).forEach(x => RESET[x]());
+  paintSummary();
+  if (k === "all") window.scrollTo({top:0, behavior:"smooth"});
+});
+initP1(); initP2(); initP3(); paintSummary();
+</script>
+</body>
+</html>
